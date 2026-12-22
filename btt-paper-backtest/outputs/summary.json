@@ -1,0 +1,18 @@
+{
+  "symbol": "BTT-KRW",
+  "bars": 360,
+  "data_source": "synthetic",
+  "initial_capital_krw": 1000000.0,
+  "final_equity_krw": 1707459.0,
+  "total_return_pct": 70.75,
+  "buy_hold_return_pct": 62.98,
+  "max_drawdown_pct": -19.21,
+  "buy_hold_max_drawdown_pct": -17.89,
+  "total_trades": 18,
+  "take_profit_trades": 14,
+  "stop_loss_trades": 4,
+  "open_position_at_end": true,
+  "win_rate_pct": 77.8,
+  "profit_factor": 2.59,
+  "avg_holding_bars": 16.7
+}
