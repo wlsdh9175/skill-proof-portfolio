@@ -114,7 +114,7 @@ def save_outputs(result: BacktestResult, out_dir: Path) -> None:
     fig.text(
         0.5,
         0.01,
-        f"※ 실제 거래 수익이 아닌 가상매매 시뮬레이션 결과입니다 | 전략 수익률: {result.total_return_pct:+.2f}% · MDD: {result.max_drawdown_pct:.2f}% · 승률: {result.win_rate_pct:.1f}%",
+        f"※ 실제 거래 수익 아님. 가상매매 시뮬레이션 | 전략 수익률: {result.total_return_pct:+.2f}% · MDD: {result.max_drawdown_pct:.2f}% · 승률: {result.win_rate_pct:.1f}%",
         ha="center",
         fontsize=8.5,
         color="#6B7280",

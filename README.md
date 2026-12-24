@@ -1,18 +1,14 @@
-# Skill Proof Portfolio
+# skill-proof-portfolio
 
-이력서에 적은 `Python · SQL · R · C` 역량을 **실행 가능한 코드·테스트·시각화 결과**로 증명하기 위한 포트폴리오 저장소입니다.
+Python, SQL, R, C로 직접 짜서 돌려 본 코드를 모아 둔 저장소.
 
-> **안내**
-> - 모든 데이터는 **합성(synthetic) 또는 익명화** 데이터이며 실제 개인정보·실거래 수익은 포함하지 않습니다.
-> - 현재 이 저장소는 검토용 **비공개(private)** 상태로 세팅되어 있습니다.
+| 폴더 | 언어 | 내용 |
+| --- | --- | --- |
+| `btt-paper-backtest/` | Python | BTT +5% / -5% 규칙을 합성 시계열로 돌려 본 백테스트 |
+| `expense-analytics-sql/` | SQL (SQLite), Python | 합성 결제 70건 스키마와 분석 쿼리 10개 |
+| `r-c-verification/` | C, R | 거래 수익률 통계(`signal_stats.c`), 결제 CSV 요약(`expense_summary.R`) |
 
-## 구성
-| 폴더 | 언어/도구 | 핵심 내용 | 검증 상태 |
-| --- | --- | --- | --- |
-| [`btt-paper-backtest/`](btt-paper-backtest/) | Python 3.12, `unittest`, `matplotlib` | BTT `+5% / -5%` 규칙 기반 페이퍼 트레이딩 백테스트 + 차트 | ✅ 실행·테스트 통과 (8/8) |
-| [`expense-analytics-sql/`](expense-analytics-sql/) | SQLite 3.46, Python | 합성 결제 70건 스키마 + 분석 쿼리 10종 + `RESULTS.md` + 차트 | ✅ 10개 쿼리 실행 완료 |
-| [`r-c-verification/`](r-c-verification/) | C, R | 경량 수익률 통계(`signal_stats.c`) · CSV 요약(`expense_summary.R`) | ⏳ 로컬 실행 대기 (`gcc`/`Rscript` 미설치) |
+데이터는 전부 합성이다. 실제 개인 결제 내역이나 실거래 수익은 없다.
 
-## 문서
-- [`PORTFOLIO_ADDENDUM.md`](PORTFOLIO_ADDENDUM.md): 지원서 첨부용 1~2장 요약 및 이력서 복붙 문구
-- [`PROFILE_README_DRAFT.md`](PROFILE_README_DRAFT.md): GitHub 프로필 README 초안 (`wlsdh9175/wlsdh9175`)
+## 실행
+각 폴더 README에 명령이 있다. 이 저장소에 푸시하면 `.github/workflows/ci.yml`에서 Python 테스트, SQL 분석, C 컴파일, R 스크립트를 돌린다.

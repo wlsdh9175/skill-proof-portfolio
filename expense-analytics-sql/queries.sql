@@ -1,4 +1,4 @@
--- Practical SQL analytics queries for synthetic 70-row expense dataset (SQLite 3.46+)
+-- SQLite queries on the synthetic 70-row expense dataset
 
 -- Q1: 전체 거래 건수·기간·총지출·환불·순지출 요약
 SELECT
@@ -166,7 +166,7 @@ WHERE tx_type = 'SPEND'
 GROUP BY strftime('%w', tx_date)
 ORDER BY CAST(strftime('%w', tx_date) AS INTEGER);
 
--- Q10: 3개월 이상 연속(또는 3개 월 이상) 동일 금액 반복 결제(정기구독 후보) 탐지
+-- Q10: 3개월 이상 반복된 동일 금액 결제 (정기구독 후보)
 SELECT
     m.merchant_name,
     m.category,

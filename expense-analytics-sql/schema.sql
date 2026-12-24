@@ -1,5 +1,5 @@
--- Synthetic, anonymized personal expense analytics schema (SQLite)
--- NOTE: Zero real personal data. All accounts, merchants, and amounts are synthetic.
+-- Expense analytics schema (SQLite).
+-- All accounts, merchants, and amounts are synthetic; no real personal data.
 
 PRAGMA foreign_keys = ON;
 

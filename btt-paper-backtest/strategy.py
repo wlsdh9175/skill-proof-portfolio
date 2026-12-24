@@ -1,12 +1,8 @@
-"""Rule-based strategy definitions for the BTT paper-trading simulator.
+"""BTT paper-trading strategy rules.
 
-This module implements the exact exit rules defined by the user:
 - Take-profit: sell 100% when return >= +5.0%
-- Hold zone: hold when -5.0% < return < +5.0% (watching sideways moves)
-- Stop-loss: sell 100% immediately when return <= -5.0%
-
-All simulations use synthetic data by default (or a user-supplied CSV) and
-are strictly for educational / portfolio demonstration purposes.
+- Hold: -5.0% < return < +5.0%
+- Stop-loss: sell 100% when return <= -5.0%
 """
 
 from __future__ import annotations
@@ -24,12 +20,12 @@ class Action(str, Enum):
 
 @dataclass(frozen=True)
 class StrategyConfig:
-    """Immutable configuration for the threshold-based BTT strategy."""
+    """Thresholds, fees, and capital for the strategy."""
 
     symbol: str = "BTT-KRW"
-    take_profit_pct: float = 0.05  # +5% unconditional exit
-    stop_loss_pct: float = -0.05  # -5% unconditional stop-loss
-    fee_rate: float = 0.0005  # 0.05% exchange fee per side (Upbit KRW typical)
+    take_profit_pct: float = 0.05  # +5% exit
+    stop_loss_pct: float = -0.05  # -5% exit
+    fee_rate: float = 0.0005  # 0.05% per side
     initial_capital_krw: float = 1_000_000.0
     cooldown_bars: int = 2  # bars to wait after exit before re-entering
 

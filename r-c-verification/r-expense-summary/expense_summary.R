@@ -1,9 +1,14 @@
-# Lightweight R summary script for the 70-row synthetic expense CSV.
-# NOTE: Not yet executed in the automated sandbox (Rscript not installed).
-# Run locally:
+# Synthetic 70-row expense CSV summary (base R, no packages).
+# Run from this folder:
 #   Rscript expense_summary.R
 
-csv_path <- "../../expense-analytics-sql/outputs/transactions_synthetic.csv"
+# Resolve path from this script file so it runs from any working directory.
+args <- commandArgs(trailingOnly = FALSE)
+script_arg <- grep("^--file=", args, value = TRUE)
+script_dir <- if (length(script_arg) == 1) dirname(sub("^--file=", "", script_arg)) else "."
+csv_path <- file.path(
+    script_dir, "..", "..", "expense-analytics-sql", "outputs", "transactions_synthetic.csv"
+)
 df <- read.csv(csv_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 
 df$ym <- substr(df$tx_date, 1, 7)

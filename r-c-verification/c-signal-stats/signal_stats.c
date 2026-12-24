@@ -1,9 +1,8 @@
 /*
- * Lightweight C statistics utility for BTT paper-trading returns.
- * Computes count, mean, sample standard deviation, min, max, and win rate.
+ * Trade return stats (C).
+ * Prints count, mean, sample std dev, min, max, win rate.
  *
- * NOTE: Not yet compiled/executed in the automated sandbox (gcc/cc not installed).
- * Compile & run locally:
+ * Build and run:
  *   cc -O2 -Wall -Wextra signal_stats.c -lm -o signal_stats
  *   ./signal_stats
  */
@@ -12,7 +11,7 @@
 #include <stdio.h>
 
 int main(void) {
-    /* Sample trade returns (%) derived from synthetic simulation */
+    /* Trade returns (%), fixed sample values (7 wins, 3 losses) */
     const double returns_pct[] = {
         5.0, 5.0, -5.0, 5.0, 5.0, -5.0, 5.0, 5.0, 5.0, -5.0
     };

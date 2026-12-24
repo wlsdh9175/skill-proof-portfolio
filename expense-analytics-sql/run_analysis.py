@@ -1,4 +1,4 @@
-"""Build SQLite DB from schema.sql + seed.sql, execute queries.sql, write RESULTS.md and chart."""
+"""Build the SQLite DB from schema.sql + seed.sql, run queries.sql, write RESULTS.md and chart."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def _save_monthly_chart(conn: sqlite3.Connection) -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(ncol=4, frameon=True, facecolor="#F9FAFB", edgecolor="#E5E7EB", fontsize=8.5, loc="upper left")
-    fig.text(0.5, 0.01, "※ 개인 실데이터가 없는 합성(synthetic) 70건 데이터셋 | 9월 아우터(-8.9만)·11월 부분환불(-2.4만) 반영 순지출", ha="center", fontsize=8.2, color="#6B7280")
+    fig.text(0.5, 0.01, "합성 결제 70건 기준 | 9월 아우터(-8.9만)·11월 부분환불(-2.4만) 반영", ha="center", fontsize=8.2, color="#6B7280")
     plt.tight_layout(rect=[0, 0.04, 1, 1])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DIR / "monthly_category_spend.png", dpi=160, facecolor="#FFFFFF")
@@ -114,7 +114,7 @@ def main() -> None:
     conn.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     conn.executescript((ROOT / "seed.sql").read_text(encoding="utf-8"))
 
-    # Export synthetic CSV for companion R script
+    # CSV for the R script in r-c-verification
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     csv_rows = conn.execute(
         """
@@ -132,9 +132,9 @@ def main() -> None:
 
     queries = _split_queries((ROOT / "queries.sql").read_text(encoding="utf-8"))
     md_parts = [
-        "# SQL 분석 실행 결과 (`sqlite3` " + sqlite3.sqlite_version + ")",
+        "# SQL 실행 결과 (`sqlite3` " + sqlite3.sqlite_version + ")",
         "",
-        "> **합성 데이터 안내**: 실제 개인 결제 내역이 아닌 익명화·합성 결제 데이터 **70건**(2026-07 ~ 2026-12)으로 실행한 실제 `sqlite3` 결과입니다.",
+        "합성 결제 데이터 70건(2026-07 ~ 2026-12)으로 `queries.sql`을 돌린 결과. `run_analysis.py`를 다시 실행하면 이 파일과 차트가 새로 만들어진다.",
         "",
         "![월별·카테고리별 순지출](outputs/monthly_category_spend.png)",
         "",

@@ -22,11 +22,11 @@ def generate_synthetic_btt_series(
     seed: int = 42,
     start_time: str = "2026-11-01 00:00",
 ) -> list[PriceBar]:
-    """Generate a deterministic, SYNTHETIC BTT/KRW hourly close series.
+    """Generate a deterministic synthetic BTT/KRW hourly close series.
 
-    Regimes alternate between sideways consolidation, gradual rallies,
-    sharp pullbacks, and recoveries so both +5% take-profit and -5% stop-loss
-    paths are exercised during simulation.
+    Regimes alternate between slow rise, drop, sideways, and rebound
+    (45 bars each), so both +5% take-profit and -5% stop-loss paths
+    get hit during the simulation.
     """
     if bars <= 1:
         raise ValueError("bars must be greater than 1.")
@@ -39,7 +39,7 @@ def generate_synthetic_btt_series(
     price = start_price
 
     for i in range(bars):
-        # Cycle through realistic crypto regimes: calm -> up -> whipsaw -> drop -> rebound
+        # 45 bars per phase: rise -> drop -> sideways -> rebound
         phase = (i // 45) % 4
         if phase == 0:
             drift = 0.0008
