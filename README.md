@@ -11,4 +11,4 @@ Python, SQL, R, C로 직접 짜서 돌려 본 코드를 모아 둔 저장소.
 데이터는 전부 합성이다. 실제 개인 결제 내역이나 실거래 수익은 없다.
 
 ## 실행
-각 폴더 README에 명령이 있다. 이 저장소에 푸시하면 `.github/workflows/ci.yml`에서 Python 테스트, SQL 분석, C 컴파일, R 스크립트를 돌린다.
+각 폴더 README에 명령이 있다. Python 프로젝트는 `python3`만 있으면 바로 돌아간다.
